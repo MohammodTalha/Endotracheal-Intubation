@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KHANxs — Airway Management Console</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">KHANxs</div>
+    <nav class="top-actions">
+      <button id="new-patient-btn">+ New Patient</button>
+      <input id="search" placeholder="Search patient or ID" />
+      <button id="help-btn">Help</button>
+      <div class="profile">MohammodTalha ▾</div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <ul>
+        <li class="active" data-view="dashboard">Dashboard</li>
+        <li data-view="patients">Patients</li>
+        <li data-view="assessment">Airway Assessment</li>
+        <li data-view="plan">Intubation Plan</li>
+        <li data-view="devices">Devices</li>
+        <li data-view="analytics">Analytics</li>
+        <li data-view="settings">Settings</li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <section id="dashboard" class="view active">
+        <h2>Overview</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Active Patients</h3>
+            <div id="active-count">3</div>
+          </div>
+          <div class="card">
+            <h3>Open Intubation Plans</h3>
+            <div id="open-plans">2</div>
+          </div>
+          <div class="card">
+            <h3>Alerts</h3>
+            <div id="alerts-count">1</div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Recent Cases</h3>
+          <ul id="recent-cases"></ul>
+        </div>
+      </section>
+
+      <section id="patients" class="view">
+        <h2>Patients</h2>
+        <div class="panel">
+          <table id="patients-table">
+            <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Airway Risk</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="assessment" class="view">
+        <h2>Airway Assessment</h2>
+        <div class="panel">
+          <form id="assessment-form">
+            <label>Mallampati (1-4): <input name="mallampati" type="number" min="1" max="4" value="2"/></label>
+            <label>Thyromental distance (cm): <input name="thyro" type="number" min="1" max="12" step="0.1" value="6.5"/></label>
+            <label>Neck mobility (0-2): <input name="neck" type="number" min="0" max="2" value="1"/></label>
+            <label>Previous difficult intubation: 
+              <select name="prev">
+                <option value="0">No</option><option value="2">Yes</option>
+              </select>
+            </label>
+            <button type="button" id="calc-risk">Calculate Risk</button>
+          </form>
+          <div id="assessment-result" class="result">Risk score: —</div>
+        </div>
+      </section>
+
+      <section id="plan" class="view">
+        <h2>Intubation Plan</h2>
+        <div class="panel">
+          <label>Patient: <select id="plan-patient"></select></label>
+          <label>Primary device: 
+            <select id="plan-device">
+              <option>Direct Laryngoscope (DL)</option>
+              <option>Video Laryngoscope (VL)</option>
+              <option>Fiberoptic Bronchoscope</option>
+              <option>Surgical Airway Ready</option>
+            </select>
+          </label>
+          <label>Backup plan notes:</label>
+          <textarea id="plan-notes" rows="4" placeholder="Backup airway strategies, personnel, drugs, equipment..."></textarea>
+          <div class="row">
+            <button id="save-plan">Save Plan</button>
+            <button id="simulate">Simulate</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="devices" class="view">
+        <h2>Devices & Inventory</h2>
+        <div class="panel">
+          <ul id="device-list"></ul>
+        </div>
+      </section>
+
+      <section id="analytics" class="view">
+        <h2>Analytics</h2>
+        <div class="panel">
+          <p>Summary metrics and trends (placeholder for charts):</p>
+          <ul>
+            <li>Intubation success rate: <strong id="success-rate">95%</strong></li>
+            <li>Ventilation-associated pneumonia rate: <strong id="vap-rate">2.4%</strong></li>
+            <li>Tracheal stenosis incidence: <strong id="stenosis-rate">0.8%</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="settings" class="view">
+        <h2>Settings</h2>
+        <div class="panel">
+          <p>Clinical protocols, user management, integrations (EHR, ventilator telemetry) — placeholders for configuration.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Simulation Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="close-modal" class="close">✕</button>
+      <h3>Intubation Simulation</h3>
+      <div id="sim-log"></div>
+      <div class="sim-controls">
+        <button id="sim-start">Start</button>
+        <button id="sim-step">Step</button>
+        <button id="sim-stop">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
